@@ -1,0 +1,7 @@
+interface:
+  display_name: "DVM 引导式 Simulink 工程师"
+  short_description: "引导工程师从文档审查到模型、测试和报告交付。"
+  default_prompt: "使用 $dvm-guided-simulink-engineer 引导我基于需求、设计和测试大纲文档完成 DVM/晕车舒缓 Simulink 工程开发，先审查文档质量并提出缺口，再生成可运行模型、测试结果和报告。"
+
+policy:
+  allow_implicit_invocation: true

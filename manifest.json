@@ -1,0 +1,34 @@
+{
+  "name": "dvm-guided-simulink-engineer",
+  "displayName": "DVM 引导式 Simulink 工程师",
+  "version": "1.0.0",
+  "createdAt": "2026-06-26",
+  "language": "zh-CN",
+  "domain": [
+    "MATLAB",
+    "Simulink",
+    "DVM Platform",
+    "driver model",
+    "14DOF vehicle dynamics",
+    "motion sickness evaluation",
+    "MSDV",
+    "MSI",
+    "VDV"
+  ],
+  "purpose": "引导工程师从需求/设计/测试大纲文档完成文档质量审查、缺口追问、需求提取、可运行 Simulink 模型生成、仿真验证和 DOCX/CSV 报告输出。",
+  "entrypoints": {
+    "codex": "codex-skill/SKILL.md",
+    "universal": "universal/CAPABILITY.md",
+    "claude": "adapters/claude/CLAUDE.md",
+    "opencode": "adapters/opencode/AGENTS.md",
+    "workBuddy": "adapters/work-buddy/WORK_BUDDY.md"
+  },
+  "installers": {
+    "codexPowerShell": "scripts/install_codex_skill.ps1"
+  },
+  "notes": [
+    "Codex can use the packaged codex-skill directory as a native skill.",
+    "Other agents can use the adapter Markdown files as project/system/custom instructions.",
+    "The package does not include credentials or machine-specific private paths except example install targets."
+  ]
+}
