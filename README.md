@@ -7,6 +7,7 @@ It turns requirement, design, and test-outline documents into a traceable workfl
 ## What It Does
 
 - Guides engineers to provide the right documents before model generation.
+- Blocks model generation when P0 required files are missing, and asks engineers for the missing files first.
 - Reviews document quality and reports missing engineering inputs.
 - Extracts requirements, interfaces, scenarios, parameters, and test cases.
 - Builds a runnable Simulink seed workflow for driver, vehicle dynamics, stabilizer, and motion-sickness evaluation.
@@ -104,16 +105,37 @@ The capability guides an agent through this sequence:
 
 1. Read project rules and memory.
 2. Collect and copy source documents.
-3. Extract text, headings, tables, requirements, and test cases.
-4. Review document quality.
-5. Produce a P0/P1/P2 gap list.
-6. Generate requirements, workflow, and architecture manifest.
-7. Generate a runnable Simulink seed model.
-8. Generate editable MATLAB input files.
-9. Generate or import test cases.
-10. Run model validation and full test-outline execution when possible.
-11. Generate CSV/DOCX reports.
-12. Record important decisions and validation results.
+3. Run the required-file gate and stop if P0 files are missing.
+4. Extract text, headings, tables, requirements, and test cases.
+5. Review document quality.
+6. Produce a P0/P1/P2 gap list.
+7. Generate requirements, workflow, and architecture manifest.
+8. Generate a runnable Simulink seed model.
+9. Generate editable MATLAB input files.
+10. Generate or import test cases.
+11. Run model validation and full test-outline execution when possible.
+12. Generate CSV/DOCX reports.
+13. Record important decisions and validation results.
+
+## Required-file Gate
+
+Before model generation, the capability checks whether the engineering package is complete enough to proceed.
+
+P0 files block the workflow if missing:
+
+- Requirement specification or theory architecture document.
+- Software design or detailed design document.
+- Project target information.
+- MATLAB/Simulink availability or version information.
+
+P1 files allow a seed model but limit validation confidence:
+
+- Test outline or validation cases.
+- Signal interface table.
+- Parameter table.
+- Metric formula or acceptance criteria.
+
+If any P0 item is missing or unreadable, the agent must stop model generation, explain why the missing file blocks the work, evaluate the quality of received files, and ask the engineer to provide the missing files.
 
 Recommended simulation workflow:
 
@@ -163,6 +185,7 @@ Do not present a seed model as a final engineering model unless nonlinear vehicl
 
 - `codex-skill/SKILL.md`: Native Codex skill entrypoint.
 - `codex-skill/references/document_intake_checklist.md`: Required document checklist.
+- `codex-skill/references/required_file_gate.md`: Required-file gate before model generation.
 - `codex-skill/references/document_quality_rubric.md`: Document quality scoring rubric.
 - `codex-skill/references/model_delivery_contract.md`: Model/report delivery contract.
 - `codex-skill/scripts/extract_dvm_docx.py`: DOCX extraction helper.

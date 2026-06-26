@@ -1,7 +1,7 @@
 {
   "name": "dvm-guided-simulink-engineer",
   "displayName": "DVM 引导式 Simulink 工程师",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "createdAt": "2026-06-26",
   "language": "zh-CN",
   "domain": [
@@ -15,7 +15,7 @@
     "MSI",
     "VDV"
   ],
-  "purpose": "引导工程师从需求/设计/测试大纲文档完成文档质量审查、缺口追问、需求提取、可运行 Simulink 模型生成、仿真验证和 DOCX/CSV 报告输出。",
+  "purpose": "引导工程师从需求/设计/测试大纲文档完成必需文件门禁、文档质量审查、缺口追问、需求提取、可运行 Simulink 模型生成、仿真验证和 DOCX/CSV 报告输出。",
   "entrypoints": {
     "codex": "codex-skill/SKILL.md",
     "universal": "universal/CAPABILITY.md",
